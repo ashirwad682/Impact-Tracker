@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Impact Tracker</title>
+    <!-- Add Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Add Google Fonts for chatbot -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <!-- Add Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #2e86ab;
+            --secondary: #f18f01;
+            --accent: #c73e1d;
+            --light: #f7f7f7;
+            --dark: #333333;
+            --chatbot-primary: #e67e22; /* Warm orange (yellow-red mix) */
+            --chatbot-secondary: #c0392b; /* Rich red */
+            --chatbot-shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --chatbot-shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            color: white;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        nav {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #e67e00;
+            transform: translateY(-3px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .initiatives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .initiative-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .initiative-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .card-content p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .impact-metrics {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .metric {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .metric-label {
+            font-size: 0.8rem;
+            color: #777;
+        }
+        
+        .stats-section {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .testimonials {
+            background-color: #f9f9f9;
+            padding: 80px 20px;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(46, 134, 171, 0.9), rgba(46, 134, 171, 0.9)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #f18f01; /* Changed to high-contrast orange for visibility */
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 50px auto 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Interactive Elements */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            margin: 5px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Chatbot Button */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--chatbot-primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--chatbot-shadow-md);
+            cursor: pointer;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .chatbot-button:hover {
+            background: var(--chatbot-secondary);
+            transform: scale(1.1);
+        }
+        
+        .chatbot-button img {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* Chatbot Modal */
+        .chatbot-modal {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 400px;
+            height: 500px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 1001;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            border: 1px solid var(--chatbot-primary);
+        }
+        
+        .chatbot-modal.show {
+            display: block;
+            animation: slideInUp 0.3s ease;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--chatbot-primary), var(--chatbot-secondary));
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .chatbot-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .chatbot-close:hover {
+            color: #f1c40f; /* Yellow hover for contrast */
+        }
+        
+        .chat-container {
+            height: calc(100% - 60px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: var(--light);
+        }
+        
+        .message-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            max-width: 100%;
+        }
+        
+        .bot-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--chatbot-primary);
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+        
+        .bot-avatar::before {
+            content: 'G';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .message {
+            max-width: calc(100% - 46px);
+            padding: 12px 16px;
+            border-radius: 8px;
+            line-height: 1.5;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            box-shadow: var(--chatbot-shadow-sm);
+        }
+        
+        .bot-message {
+            background: white;
+            border: 1px solid var(--chatbot-primary);
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background: var(--chatbot-primary);
+            color: white;
+            border: 1px solid var(--chatbot-secondary);
+        }
+        
+        .impact-summary {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            gap: 4px 12px;
+            align-items: center;
+            margin-top: 8px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px solid var(--chatbot-primary);
+        }
+        
+        .impact-summary-label {
+            font-weight: 600;
+            color: var(--chatbot-primary);
+        }
+        
+        .input-area {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            padding: 10px 15px;
+            border-top: 1px solid var(--chatbot-primary);
+            background: white;
+            gap: 8px;
+        }
+        
+        #user-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--chatbot-primary);
+            border-radius: 5px;
+            outline: none;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            min-width: 0;
+        }
+        
+        #user-input:focus {
+            border-color: var(--chatbot-secondary);
+            box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+        }
+        
+        #file-button, #voice-button, #send-button {
+            background: var(--chatbot-primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--chatbot-shadow-sm);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+        }
+        
+        #file-button:hover, #voice-button:hover, #send-button:hover {
+            background: var(--chatbot-secondary);
+            transform: translateY(-2px);
+        }
+        
+        #voice-button.active {
+            background: var(--accent);
+        }
+        
+        .file-icon, .voice-icon, .send-icon {
+            width: 18px;
+            height: 18px;
+        }
+        
+        #file-input {
+            display: none;
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 10px 14px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: var(--chatbot-shadow-sm);
+            border: 1px solid var(--chatbot-primary);
+        }
+        
+        .typing-dots {
+            display: flex;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--chatbot-primary);
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typingAnimation {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+        
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-track {
+            background: var(--light);
+            border-radius: 10px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--chatbot-primary);
+            border-radius: 10px;
+        }
+        
+        .chatbot-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 20px;
+            background: var(--light);
+            border-top: 1px solid var(--chatbot-primary);
+        }
+        
+        .suggestion-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid var(--chatbot-primary);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--chatbot-primary);
+            transition: var(--transition);
+        }
+        
+        .suggestion-btn:hover {
+            background: var(--chatbot-primary);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                background: white;
+                width: 200px;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            nav ul li a {
+                color: var(--dark);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 30px;
+            }
+            
+            .chatbot-modal {
+                width: 90%;
+                right: 5%;
+                bottom: 80px;
+                height: 400px;
+            }
+            
+            .bot-avatar {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .bot-avatar::before {
+                font-size: 1rem;
+            }
+            
+            .input-area {
+                gap: 6px;
+                padding: 8px 10px;
+            }
+            
+            #user-input {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+            
+            #file-button, #voice-button, #send-button {
+                width: 36px;
+                height: 36px;
+                padding: 8px;
+            }
+            
+            .file-icon, .voice-icon, .send-icon {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="logo">ImpactTrack</div>
+        <nav>
+            <button class="mobile-menu-btn">☰</button>
+            <ul id="nav-menu">
+                <li><a href="#initiatives">Initiatives</a></li>
+                <li><a href="#impact">Our Impact</a></li>
+                <li><a href="#stories">Stories</a></li>
+                <li><a href="#get-involved">Get Involved</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content animate">
+            <h1>Track. Measure. Amplify.</h1>
+            <p>Join us in monitoring and celebrating community social impact initiatives that are making a real difference in people's lives.</p>
+            <a href="#get-involved" class="btn">Get Involved</a>
+        </div>
+    </header>
+    
+    <section id="initiatives" class="container">
+        <h2 class="section-title">Featured Community Initiatives</h2>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="education">Education</button>
+            <button class="filter-btn" data-filter="environment">Environment</button>
+            <button class="filter-btn" data-filter="health">Health</button>
+            <button class="filter-btn" data-filter="economic">Economic</button>
+            <button class="filter-btn" data-filter="community">Community</button>
+        </div>
+        
+        <div class="initiatives" id="initiatives-container">
+            <!-- Initiatives will be dynamically populated -->
+        </div>
+    </section>
+    
+    <section id="impact" class="stats-section">
+        <h2 class="section-title" style="color: white;">Our Collective Impact</h2>
+        <div class="stats-container" id="stats-container">
+            <!-- Stats will be dynamically populated -->
+        </div>
+    </section>
+    
+    <section id="stories" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Community Stories</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card animate">
+                    <p class="testimonial-text">"The digital literacy program changed my life. After completing the course, I got a job as a remote data entry specialist. Now I can support my family while working from home."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Maria" class="author-img">
+                        <div class="author-info">
+                            <h4>Maria Gonzales</h4>
+                            <p>Program Participant</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate delay-1">
+                    <p class="testimonial-text">"Volunteering with the urban greening project has been incredibly rewarding. Seeing our neighborhood transform from concrete to green space has brought our community together."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="James" class="author-img">
+                        <div class="author-info">
+                            <h4>James Wilson</h4>
+                            <p>Community Volunteer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "The small business incubator gave me the tools and confidence to start my catering business. 
+                        Two years later, I have five employees and a growing customer base."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Aisha" class="author-img">
+                        <div class="author-info">
+                            <h5>Aisha Johnson</h5>
+                            <p>Local Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="get-involved" class="cta-section">
+        <h2 class="animate">Ready to Make an Impact?</h2>
+        <p class="animate delay-1">Join our network of changemakers. Whether you want to start an initiative, volunteer, or track your community's progress, we're here to help.</p>
+        
+        <div class="form-container animate delay-2">
+            <h3>Get Started Today</h3>
+            <form id="involvement-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="interest">I'm interested in:</label>
+                    <select id="interest" required>
+                        <option value="">Select an option</option>
+                        <option value="volunteer">Volunteering</option>
+                        <option value="start-initiative">Starting an Initiative</option>
+                        <option value="partner">Partnering My Organization</option>
+                        <option value="learn">Learning More</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Tell us about your interests or project</label>
+                    <textarea id="message"></textarea>
+                </div>
+                <button type="submit" class="btn">Submit</button>
+            </form>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About ImpactTrack</h3>
+                <p>We're a platform dedicated to tracking, measuring, and amplifying community-led social impact initiatives worldwide.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#initiatives">Initiatives</a></li>
+                    <li><a href="#impact">Impact Dashboard</a></li>
+                    <li><a href="#stories">Success Stories</a></li>
+                    <li><a href="#get-involved">Get Involved</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Starting an Initiative</a></li>
+                    <li><a href="#">Measuring Impact</a></li>
+                    <li><a href="#">Volunteer Toolkit</a></li>
+                    <li><a href="#">Community Guidelines</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>hello@impacttrack.org</li>
+                    <li>+1 (555) 123-4567</li>
+                    <li>123 Community Way</li>
+                    <li>Impact City, IC 12345</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 ImpactTrack. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Chatbot Button -->
+    <div class="chatbot-button" id="chatbot-button">
+        <img src="https://img.icons8.com/color/48/000000/artificial-intelligence.png" alt="AI Icon">
+    </div>
+    
+    <!-- Chatbot Modal -->
+    <div class="chatbot-modal" id="chatbot-modal">
+        <div class="chatbot-header">
+            <h3>Goodly</h3>
+            <button class="chatbot-close" id="chatbot-close">×</button>
+        </div>
+        <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message-container">
+                    <div class="bot-avatar"></div>
+                    <div class="message bot-message">
+                        Welcome to Goodly! I'm here to help you:
+                        <ul>
+                            <li>Log new community projects</li>
+                            <li>Access impact statistics</li>
+                            <li>Generate detailed reports</li>
+                            <li>Explore social outcomes</li>
+                            <li>Upload and analyze files</li>
+                            <li>View chat history</li>
+                            <li>Answer your questions</li>
+                        </ul>
+                        Type a message, use voice input, or upload a file to get started.
+                    </div>
+                </div>
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-suggestions" id="suggestion-container">
+                <button class="suggestion-btn" data-suggestion="Show current impact stats">Impact Stats</button>
+                <button class="suggestion-btn" data-suggestion="How to start a new initiative?">Start Initiative</button>
+                <button class="suggestion-btn" data-suggestion="Generate a project report">Project Report</button>
+                <button class="suggestion-btn" data-suggestion="Analyze an uploaded file">Analyze File</button>
+                <button class="suggestion-btn" data-suggestion="Show chat history">Chat History</button>
+            </div>
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Ask Goodly about impact tracking..." autocomplete="off">
+                <input type="file" id="file-input" accept=".txt,.csv,.json,.pdf,.jpg,.jpeg,.png">
+                <button id="file-button" title="Upload File">
+                    <img src="https://img.icons8.com/color/48/000000/upload.png" alt="Upload Icon" class="file-icon">
+                </button>
+                <button id="voice-button" title="Toggle Voice Input">
+                    <img src="https://img.icons8.com/color/48/000000/microphone.png" alt="Mic Icon" class="voice-icon">
+                </button>
+                <button id="send-button" title="Send Message">
+                    <img src="https://img.icons8.com/color/48/000000/filled-sent.png" alt="Send Icon" class="send-icon">
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Mock API data (replace with actual API endpoint in production)
+        let mockApiData = {
+            initiatives: [
+                {
+                    id: 1,
+                    title: "Digital Literacy Program",
+                    description: "Providing technology education to underserved communities with free workshops and equipment.",
+                    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "education",
+                    metrics: { students: 1250, completion: 87, communities: 25 }
+                },
+                {
+                    id: 2,
+                    title: "Urban Greening Project",
+                    description: "Transforming vacant lots into community gardens and green spaces across the city.",
+                    image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "environment",
+                    metrics: { gardens: 16, volunteers: 3600, plants: 12500 }
+                },
+                {
+                    id: 3,
+                    title: "Community Health Outreach",
+                    description: "Mobile health clinics providing free screenings and basic care to vulnerable populations.",
+                    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "health",
+                    metrics: { patients: 5200, events: 125, satisfaction: 99 }
+                },
+                {
+                    id: 4,
+                    title: "Small Business Incubator",
+                    description: "Supporting local entrepreneurs with training, mentorship, and micro-loans.",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "economic",
+                    metrics: { businesses: 160, invested: 2200000, successRate: 86 }
+                },
+                {
+                    id: 5,
+                    title: "After-School Tutoring",
+                    description: "Volunteer-led academic support program for K-12 students in low-income areas.",
+                    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "education",
+                    metrics: { students: 700, gradeImprove: 1.6, schools: 48 }
+                },
+                {
+                    id: 6,
+                    title: "Renewable Energy Access",
+                    description: "Bringing solar power to off-grid communities through affordable micro-grids.",
+                    image: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "environment",
+                    metrics: { villages: 9, households: 1300, adoption: 100 }
+                }
+            ],
+            stats: {
+                livesImpacted: 16000,
+                initiatives: 125,
+                volunteers: 3600,
+                goalAchievement: 86
+            },
+            impactData: {
+                projects: 13,
+                people: 900,
+                volunteers: 50
+            }
+        };
+
+        // Fallback data (used if API fails)
+        const fallbackData = {
+            initiatives: [
+                {
+                    id: 1,
+                    title: "Digital Literacy Program",
+                    description: "Providing technology education to underserved communities with free workshops and equipment.",
+                    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "education",
+                    metrics: { students: 1200, completion: 85, communities: 24 }
+                },
+                {
+                    id: 2,
+                    title: "Urban Greening Project",
+                    description: "Transforming vacant lots into community gardens and green spaces across the city.",
+                    image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "environment",
+                    metrics: { gardens: 15, volunteers: 3500, plants: 12000 }
+                },
+                {
+                    id: 3,
+                    title: "Community Health Outreach",
+                    description: "Mobile health clinics providing free screenings and basic care to vulnerable populations.",
+                    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "health",
+                    metrics: { patients: 5000, events: 120, satisfaction: 98 }
+                },
+                {
+                    id: 4,
+                    title: "Small Business Incubator",
+                    description: "Supporting local entrepreneurs with training, mentorship, and micro-loans.",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "economic",
+                    metrics: { businesses: 150, invested: 2100000, successRate: 85 }
+                },
+                {
+                    id: 5,
+                    title: "After-School Tutoring",
+                    description: "Volunteer-led academic support program for K-12 students in low-income areas.",
+                    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "education",
+                    metrics: { students: 650, gradeImprove: 1.5, schools: 45 }
+                },
+                {
+                    id: 6,
+                    title: "Renewable Energy Access",
+                    description: "Bringing solar power to off-grid communities through affordable micro-grids.",
+                    image: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    category: "environment",
+                    metrics: { villages: 8, households: 1200, adoption: 100 }
+                }
+            ],
+            stats: {
+                livesImpacted: 15000,
+                initiatives: 120,
+                volunteers: 3500,
+                goalAchievement: 85
+            },
+            impactData: {
+                projects: 12,
+                people: 850,
+                volunteers: 45
+            }
+        };
+
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Initiative filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                const cards = document.querySelectorAll('.initiative-card');
+                
+                cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Form submission
+        const form = document.getElementById('involvement-form');
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const interest = document.getElementById('interest').value;
+            const message = document.getElementById('message').value;
+            
+            // Update impactData based on interest
+            updateImpactData(interest, message);
+            
+            // If starting a new initiative, add it to initiatives
+            if (interest === 'start-initiative') {
+                addNewInitiative(name, message);
+            }
+            
+            // Refresh UI
+            updateInitiatives(mockApiData.initiatives);
+            updateStats(mockApiData.stats);
+            
+            // Show confirmation
+            alert(`Thank you, ${name}! We've received your interest in ${interest}. We'll contact you at ${email} soon.`);
+            
+            // Reset form
+            form.reset();
+        });
+        
+        // Animation on scroll
+        const animateElements = document.querySelectorAll('.animate');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Chatbot toggle
+        const chatbotButton = document.getElementById('chatbot-button');
+        const chatbotModal = document.getElementById('chatbot-modal');
+        const chatbotClose = document.getElementById('chatbot-close');
+        
+        chatbotButton.addEventListener('click', () => {
+            chatbotModal.classList.toggle('show');
+            if (chatbotModal.classList.contains('show')) {
+                loadChatHistory();
+                document.getElementById('user-input').focus();
+            }
+        });
+        
+        chatbotClose.addEventListener('click', () => {
+            chatbotModal.classList.remove('show');
+        });
+        
+        // Real-time data integration
+        let impactData = fallbackData.impactData;
+        
+        async function fetchData() {
+            try {
+                // Check if data exists in localStorage
+                const savedMockApiData = localStorage.getItem('mockApiData');
+                const savedImpactData = localStorage.getItem('impactData');
+                
+                if (savedMockApiData && savedImpactData) {
+                    mockApiData = JSON.parse(savedMockApiData);
+                    impactData = JSON.parse(savedImpactData);
+                }
+                
+                updateInitiatives(mockApiData.initiatives);
+                updateStats(mockApiData.stats);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                updateInitiatives(fallbackData.initiatives);
+                updateStats(fallbackData.stats);
+                impactData = fallbackData.impactData;
+            }
+        }
+        
+        function updateInitiatives(initiatives) {
+            const container = document.getElementById('initiatives-container');
+            container.innerHTML = '';
+            
+            initiatives.forEach((init, index) => {
+                const card = document.createElement('div');
+                card.className = `initiative-card animate delay-${(index % 3) + 1}`;
+                card.setAttribute('data-category', init.category);
+                
+                const metricKeys = Object.keys(init.metrics);
+                const metricLabels = metricKeys.map(key => key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1').trim());
+                
+                card.innerHTML = `
+                    <img src="${init.image}" alt="${init.title}" class="card-img">
+                    <div class="card-content">
+                        <h3>${init.title}</h3>
+                        <p>${init.description}</p>
+                        <div class="impact-metrics">
+                            ${metricKeys.map((key, i) => `
+                                <div class="metric">
+                                    <div class="metric-value">${init.metrics[key]}${key.includes('invested') ? '' : key.includes('rate') || key.includes('adoption') || key.includes('completion') || key.includes('satisfaction') ? '%' : '+'}</div>
+                                    <div class="metric-label">${metricLabels[i]}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function updateStats(stats) {
+            const container = document.getElementById('stats-container');
+            container.innerHTML = '';
+            
+            const statItems = [
+                { label: 'Lives Impacted', value: stats.livesImpacted, suffix: '+' },
+                { label: 'Community Initiatives', value: stats.initiatives },
+                { label: 'Active Volunteers', value: stats.volunteers },
+                { label: 'Goal Achievement', value: stats.goalAchievement, suffix: '%' }
+            ];
+            
+            statItems.forEach((item, index) => {
+                const stat = document.createElement('div');
+                stat.className = `stat-item animate delay-${index}`;
+                stat.innerHTML = `
+                    <div class="stat-number">${item.value}${item.suffix || ''}</div>
+                    <p>${item.label}</p>
+                `;
+                container.appendChild(stat);
+            });
+        }
+        
+        // Helper function to update impactData based on form input
+        function updateImpactData(interest, message) {
+            // Increment metrics based on interest
+            switch (interest) {
+                case 'volunteer':
+                    impactData.volunteers += 1; // Add one volunteer
+                    mockApiData.stats.volunteers += 1;
+                    break;
+                case 'start-initiative':
+                    impactData.projects += 1; // Add one project
+                    mockApiData.stats.initiatives += 1;
+                    break;
+                case 'partner':
+                    impactData.projects += 1; // Assume partnering adds a project
+                    mockApiData.stats.initiatives += 1;
+                    break;
+                case 'learn':
+                    // No direct impact on metrics, but parse message for additional data
+                    break;
+            }
+            
+            // Parse message for additional impact numbers (e.g., "I want to help 50 people")
+            const numbers = extractNumbers(message);
+            const lowerMessage = message.toLowerCase();
+            
+            if (numbers.length > 0) {
+                if (lowerMessage.includes('people') || lowerMessage.includes('individual') || 
+                    lowerMessage.includes('community') || lowerMessage.includes('children')) {
+                    impactData.people += numbers[0];
+                    mockApiData.stats.livesImpacted += numbers[0];
+                }
+                if (lowerMessage.includes('volunteer') || lowerMessage.includes('helper') || 
+                    lowerMessage.includes('participant') || lowerMessage.includes('team')) {
+                    impactData.volunteers += numbers[0];
+                    mockApiData.stats.volunteers += numbers[0];
+                }
+                if (lowerMessage.includes('project') || lowerMessage.includes('initiative') || 
+                    lowerMessage.includes('program')) {
+                    impactData.projects += numbers[0];
+                    mockApiData.stats.initiatives += numbers[0];
+                }
+            }
+            
+            // Persist updated data
+            localStorage.setItem('impactData', JSON.stringify(impactData));
+            localStorage.setItem('mockApiData', JSON.stringify(mockApiData));
+        }
+        
+        // Helper function to add a new initiative
+        function addNewInitiative(name, message) {
+            const newInitiative = {
+                id: mockApiData.initiatives.length + 1,
+                title: `${name}'s Community Initiative`,
+                description: message || "A new community initiative to drive social impact.",
+                image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                category: "community",
+                metrics: {
+                    participants: extractNumbers(message)[0] || 10,
+                    progress: 10,
+                    communities: 1
+                }
+            };
+            
+            // Add to initiatives
+            mockApiData.initiatives.push(newInitiative);
+            
+            // Persist updated initiatives
+            localStorage.setItem('mockApiData', JSON.stringify(mockApiData));
+        }
+        
+        // Helper function to extract numbers from text
+        function extractNumbers(text) {
+            const matches = text.match(/\d+/g);
+            return matches ? matches.map(Number) : [];
+        }
+        
+        // Initial data fetch and periodic updates
+        fetchData();
+        setInterval(fetchData, 30000);
+        
+        // Chatbot functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const GEMINI_API_KEY = "AIzaSyBNEi5uMB2EhVPZW-_usNG3myTP-ypXKO8";
+            const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent";
+            
+            const chatMessages = document.getElementById('chat-messages');
+            const userInput = document.getElementById('user-input');
+            const sendButton = document.getElementById('send-button');
+            const voiceButton = document.getElementById('voice-button');
+            const fileButton = document.getElementById('file-button');
+            const fileInput = document.getElementById('file-input');
+            const typingIndicator = document.getElementById('typing-indicator');
+            const suggestionContainer = document.getElementById('suggestion-container');
+            
+            // Message history with timestamps
+            let messageHistory = [];
+            
+            // Voice recognition setup
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            let recognition = null;
+            let isRecognizing = false;
+            
+            if (SpeechRecognition) {
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+                
+                recognition.onresult = (event) => {
+                    const transcript = Array.from(event.results)
+                        .map(result => result[0].transcript)
+                        .join('');
+                    userInput.value = transcript;
+                };
+                
+                recognition.onend = () => {
+                    isRecognizing = false;
+                    voiceButton.classList.remove('active');
+                };
+                
+                recognition.onerror = (event) => {
+                    console.error('Speech recognition error:', event.error);
+                    isRecognizing = false;
+                    voiceButton.classList.remove('active');
+                    addMessage('Sorry, I had trouble hearing you. Try again or type your message.', false);
+                };
+            }
+            
+            voiceButton.addEventListener('click', () => {
+                if (!recognition) {
+                    alert('Speech recognition is not supported in your browser. Please type your message.');
+                    return;
+                }
+                
+                if (isRecognizing) {
+                    recognition.stop();
+                } else {
+                    userInput.value = '';
+                    recognition.start();
+                    isRecognizing = true;
+                    voiceButton.classList.add('active');
+                }
+            });
+            
+            // File upload handling
+            fileButton.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', async () => {
+                const file = fileInput.files[0];
+                if (!file) return;
+                
+                showTyping();
+                await handleFileUpload(file);
+                fileInput.value = ''; // Clear the input
+                hideTyping();
+            });
+            
+            function saveChatHistory(content, isUser) {
+                const timestamp = new Date().toISOString();
+                messageHistory.push({ content, isUser, timestamp });
+                localStorage.setItem('chatHistory', JSON.stringify(messageHistory));
+            }
+            
+            function loadChatHistory() {
+                const saved = localStorage.getItem('chatHistory');
+                if (saved) {
+                    messageHistory = JSON.parse(saved);
+                    chatMessages.innerHTML = '';
+                    messageHistory.forEach(msg => addMessage(msg.content, msg.isUser, msg.timestamp));
+                    scrollToBottom();
+                }
+            }
+            
+            function showChatHistory() {
+                let historyText = '**Chat History**:\n\n';
+                const saved = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+                
+                if (saved.length === 0) {
+                    historyText += 'No chat history available.';
+                } else {
+                    saved.forEach((msg, index) => {
+                        const sender = msg.isUser ? 'You' : 'Goodly';
+                        const date = new Date(msg.timestamp).toLocaleString();
+                        historyText += `- *${sender}* (${date}):\n  ${msg.content}\n\n`;
+                    });
+                }
+                
+                addMessage(historyText, false);
+            }
+            
+            function formatImpactSummary() {
+                return `
+                    <strong>Current Impact Summary:</strong>
+                    <div class="impact-summary">
+                        <span class="impact-summary-label">Projects:</span>
+                        <span>${impactData.projects}</span>
+                        <span class="impact-summary-label">People Impacted:</span>
+                        <span>${impactData.people}</span>
+                        <span class="impact-summary-label">Volunteers:</span>
+                        <span>${impactData.volunteers}</span>
+                    </div>
+                `;
+            }
+            
+            function addMessage(content, isUser = false, timestamp = new Date().toISOString()) {
+                const messageContainer = document.createElement('div');
+                messageContainer.classList.add('message-container');
+                
+                if (!isUser) {
+                    const avatar = document.createElement('div');
+                    avatar.classList.add('bot-avatar');
+                    messageContainer.appendChild(avatar);
+                } else {
+                    const spacer = document.createElement('div');
+                    spacer.style.width = '36px';
+                    spacer.style.flexShrink = '0';
+                    messageContainer.appendChild(spacer);
+                }
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+                
+                if (typeof content === 'string') {
+                    let formattedContent = content
+                        .replace(/\\*(.*?)\\*/g, '<strong>$1</strong>')
+                        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                        .replace(/\n/g, '<br>');
+                    
+                    if (content.includes('- ') || content.includes('* ')) {
+                        formattedContent = formattedContent
+                            .replace(/(?:^|\n)[-*]\s(.*?)(?=\n|$)/g, '<li>$1</li>')
+                            .replace(/<li>.*?<\/li>/g, (match) => {
+                                if (!formattedContent.includes('<ul>')) {
+                                    formattedContent = '<ul>' + formattedContent.replace(/(<li>.*?<\/li>)/g, '$1') + '</ul>';
+                                }
+                                return match;
+                            });
+                    }
+                    
+                    messageDiv.innerHTML = formattedContent;
+                } else {
+                    messageDiv.textContent = content;
+                }
+                
+                const timeDiv = document.createElement('div');
+                timeDiv.style.fontSize = '0.8rem';
+                timeDiv.style.color = '#777';
+                timeDiv.style.marginTop = '5px';
+                timeDiv.textContent = new Date(timestamp).toLocaleString();
+                
+                messageDiv.appendChild(timeDiv);
+                messageContainer.appendChild(messageDiv);
+                chatMessages.appendChild(messageContainer);
+                
+                if (!messageHistory.some(msg => msg.timestamp === timestamp)) {
+                    saveChatHistory(content, isUser);
+                }
+                
+                scrollToBottom();
+            }
+            
+            function showTyping() {
+                typingIndicator.style.display = 'block';
+                scrollToBottom();
+            }
+            
+            function hideTyping() {
+                typingIndicator.style.display = 'none';
+            }
+            
+            function scrollToBottom() {
+                chatMessages.scrollTo({
+                    top: chatMessages.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
+            
+            function processImpactData(message) {
+                const lowerMessage = message.toLowerCase();
+                const numbers = extractNumbers(message);
+                
+                if (numbers.length === 0) return;
+                
+                if (lowerMessage.includes('project') || lowerMessage.includes('initiative') || lowerMessage.includes('program')) {
+                    impactData.projects += numbers[0];
+                    mockApiData.stats.initiatives += numbers[0];
+                }
+                
+                if (lowerMessage.includes('people') || lowerMessage.includes('individual') || 
+                    lowerMessage.includes('community') || lowerMessage.includes('children')) {
+                    impactData.people += numbers[0];
+                    mockApiData.stats.livesImpacted += numbers[0];
+                }
+                
+                if (lowerMessage.includes('volunteer') || lowerMessage.includes('helper') || 
+                    lowerMessage.includes('participant') || lowerMessage.includes('team')) {
+                    impactData.volunteers += numbers[0];
+                    mockApiData.stats.volunteers += numbers[0];
+                }
+                
+                // Persist updated data
+                localStorage.setItem('impactData', JSON.stringify(impactData));
+                localStorage.setItem('mockApiData', JSON.stringify(mockApiData));
+            }
+            
+            async function handleFileUpload(file) {
+                const fileName = file.name;
+                const fileType = file.type;
+                let responseText = `Analyzing file: *${fileName}*...\n\n`;
+                
+                try {
+                    if (fileType.includes('text') || fileType.includes('csv') || fileType.includes('json')) {
+                        const text = await file.text();
+                        responseText += await analyzeTextFile(fileName, fileType, text);
+                    } else if (fileType.includes('image')) {
+                        responseText += await analyzeImageFile(fileName, file);
+                    } else if (fileType.includes('pdf')) {
+                        responseText += await analyzePDFFile(fileName, file);
+                    } else {
+                        responseText += `Unsupported file type: *${fileType}*. Please upload a .txt, .csv, .json, .pdf, .jpg, .jpeg, or .png file.`;
+                    }
+                } catch (error) {
+                    console.error('File analysis error:', error);
+                    responseText += `Error analyzing file: *${error.message}*. Please try again or upload a different file.`;
+                }
+                
+                addMessage(`Uploaded file: *${fileName}*`, true);
+                addMessage(responseText, false);
+                processImpactData(responseText);
+            }
+            
+            async function analyzeTextFile(fileName, fileType, text) {
+                let analysis = `Analysis of *${fileName}* (${fileType}):\n\n`;
+                
+                if (fileType.includes('csv')) {
+                    // Parse CSV
+                    const rows = text.split('\n').map(row => row.split(','));
+                    const headers = rows[0];
+                    const data = rows.slice(1).filter(row => row.length === headers.length);
+                    
+                    analysis += `**CSV Structure**:\n`;
+                    analysis += `- *Rows*: ${data.length}\n`;
+                    analysis += `- *Columns*: ${headers.length} (${headers.join(', ')})\n`;
+                    
+                    // Basic statistics
+                    const numericColumns = headers.filter((_, i) => 
+                        data.some(row => !isNaN(parseFloat(row[i])))
+                    );
+                    
+                    if (numericColumns.length > 0) {
+                        analysis += `\n**Numeric Column Statistics**:\n`;
+                        numericColumns.forEach((header, index) => {
+                            const columnData = data.map(row => parseFloat(row[headers.indexOf(header)])).filter(n => !isNaN(n));
+                            const sum = columnData.reduce((a, b) => a + b, 0);
+                            const avg = sum / columnData.length;
+                            const min = Math.min(...columnData);
+                            const max = Math.max(...columnData);
+                            
+                            analysis += `- *${header}*:\n`;
+                            analysis += `  - Sum: *${sum.toFixed(2)}*\n`;
+                            analysis += `  - Average: *${avg.toFixed(2)}*\n`;
+                            analysis += `  - Min: *${min.toFixed(2)}*\n`;
+                            analysis += `  - Max: *${max.toFixed(2)}*\n`;
+                        });
+                    }
+                    
+                    // Check for impact-related data
+                    headers.forEach((header, i) => {
+                        if (header.toLowerCase().includes('project') || header.toLowerCase().includes('initiative')) {
+                            const count = data.length;
+                            impactData.projects += count;
+                            mockApiData.stats.initiatives += count;
+                            analysis += `\nDetected *${count}* projects/initiatives.\n`;
+                        }
+                        if (header.toLowerCase().includes('people') || header.toLowerCase().includes('participant')) {
+                            const count = data.reduce((sum, row) => sum + (parseInt(row[i]) || 0), 0);
+                            impactData.people += count;
+                            mockApiData.stats.livesImpacted += count;
+                            analysis += `Detected *${count}* people impacted.\n`;
+                        }
+                        if (header.toLowerCase().includes('volunteer')) {
+                            const count = data.reduce((sum, row) => sum + (parseInt(row[i]) || 0), 0);
+                            impactData.volunteers += count;
+                            mockApiData.stats.volunteers += count;
+                            analysis += `Detected *${count}* volunteers.\n`;
+                        }
+                    });
+                } else if (fileType.includes('json')) {
+                    try {
+                        const jsonData = JSON.parse(text);
+                        analysis += `**JSON Structure**:\n`;
+                        analysis += `- *Keys*: ${Object.keys(jsonData).length}\n`;
+                        analysis += `- *Sample Keys*: ${Object.keys(jsonData).slice(0, 3).join(', ')}...\n`;
+                        
+                        // Recursive function to extract impact metrics
+                        function extractMetrics(obj) {
+                            let metrics = '';
+                            for (const key in obj) {
+                                const value = obj[key];
+                                const lowerKey = key.toLowerCase();
+                                if (typeof value === 'object' && value !== null) {
+                                    metrics += extractMetrics(value);
+                                } else if (typeof value === 'number') {
+                                    if (lowerKey.includes('project') || lowerKey.includes('initiative')) {
+                                        impactData.projects += value;
+                                        mockApiData.stats.initiatives += value;
+                                        metrics += `- *${key}*: ${value} projects\n`;
+                                    }
+                                    if (lowerKey.includes('people') || lowerKey.includes('participant')) {
+                                        impactData.people += value;
+                                        mockApiData.stats.livesImpacted += value;
+                                        metrics += `- *${key}*: ${value} people impacted\n`;
+                                    }
+                                    if (lowerKey.includes('volunteer')) {
+                                        impactData.volunteers += value;
+                                        mockApiData.stats.volunteers += value;
+                                        metrics += `- *${key}*: ${value} volunteers\n`;
+                                    }
+                                }
+                            }
+                            return metrics;
+                        }
+                        
+                        analysis += `\n**Extracted Metrics**:\n${extractMetrics(jsonData)}`;
+                    } catch (error) {
+                        analysis += `Error parsing JSON: *${error.message}*`;
+                    }
+                } else {
+                    // Plain text
+                    analysis += `**Text Content Summary**:\n`;
+                    analysis += `- *Length*: ${text.length} characters\n`;
+                    analysis += `- *Lines*: ${text.split('\n').length}\n`;
+                    analysis += `- *Sample*: ${text.substring(0, 100)}...\n`;
+                    
+                    // Extract numbers and keywords
+                    const numbers = extractNumbers(text);
+                    if (numbers.length > 0) {
+                        analysis += `\n**Extracted Numbers**:\n`;
+                        numbers.forEach(num => {
+                            if (text.toLowerCase().includes('project') || text.toLowerCase().includes('initiative')) {
+                                impactData.projects += num;
+                                mockApiData.stats.initiatives += num;
+                                analysis += `- *${num}* projects/initiatives\n`;
+                            }
+                            if (text.toLowerCase().includes('people') || text.toLowerCase().includes('participant')) {
+                                impactData.people += num;
+                                mockApiData.stats.livesImpacted += num;
+                                analysis += `- *${num}* people impacted\n`;
+                            }
+                            if (text.toLowerCase().includes('volunteer')) {
+                                impactData.volunteers += num;
+                                mockApiData.stats.volunteers += num;
+                                analysis += `- *${num}* volunteers\n`;
+                            }
+                        });
+                    }
+                }
+                
+                // Persist updated data
+                localStorage.setItem('impactData', JSON.stringify(impactData));
+                localStorage.setItem('mockApiData', JSON.stringify(mockApiData));
+                
+                return analysis;
+            }
+            
+            async function analyzeImageFile(fileName, file) {
+                let analysis = `Analysis of *${fileName}* (image):\n\n`;
+                
+                // Basic metadata
+                const sizeKB = (file.size / 1024).toFixed(2);
+                analysis += `- *File Size*: ${sizeKB} KB\n`;
+                analysis += `- *Type*: ${file.type}\n`;
+                
+                // For actual image analysis (e.g., OCR), you would typically use an API like Google Vision
+                // Here, we'll simulate basic analysis
+                analysis += `\nImage analysis is limited in this environment. For detailed analysis (e.g., OCR or object detection), please integrate with an image processing API.`;
+                
+                return analysis;
+            }
+            
+            async function analyzePDFFile(fileName, file) {
+                let analysis = `Analysis of *${fileName}* (PDF):\n\n`;
+                
+                // Basic metadata
+                const sizeKB = (file.size / 1024).toFixed(2);
+                analysis += `- *File Size*: ${sizeKB} KB\n`;
+                
+                // For PDF text extraction, you would typically use a library like pdf.js
+                // Here, we'll indicate that PDF parsing requires additional setup
+                analysis += `\nPDF text extraction is not supported in this environment. Please integrate with a PDF parsing library like pdf.js for detailed analysis.`;
+                
+                return analysis;
+            }
+            
+            async function generateAIResponse(userMessage) {
+                showTyping();
+                
+                try {
+                    await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000));
+                    
+                    const response = await fetch(`${API_URL}?key=${GEMINI_API_KEY}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [{
+                                    text: `You are Goodly, a professional and advanced AI assistant for social impact tracking. Your tone is professional, clear, and supportive, designed to assist users in managing community initiatives. You have access to current data and research capabilities. Provide accurate, well-researched answers about social impact topics, community initiatives, and related subjects. Include statistics, sources, and actionable insights when appropriate.
+                                    
+                                    Guidelines:
+                                    1. Use a professional, clear tone with phrases like "Let's explore", "I'm here to assist", or "Here's the information"
+                                    2. For factual questions, provide researched answers with sources when possible
+                                    3. For impact tracking, help quantify results and suggest metrics
+                                    4. For general inquiries, offer comprehensive overviews
+                                    5. For complex topics, break down information into clear points
+                                    6. Use markdown formatting for better readability
+                                    7. When discussing numbers, highlight them with *bold*
+                                    
+                                    Current impact stats (for reference only):
+                                    *Projects:* ${impactData.projects}
+                                    *People impacted:* ${impactData.people}
+                                    *Volunteers:* ${impactData.volunteers}
+                                    
+                                    User question: "${userMessage}"`
+                                }]
+                            }],
+                            generationConfig: {
+                                temperature: 0.7,
+                                maxOutputTokens: 2000,
+                                topP: 0.9,
+                                topK: 40
+                            }
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`API error: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (data.candidates && data.candidates[0].content.parts[0].text) {
+                        return data.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error('No valid response from AI');
+                    }
+                } catch (error) {
+                    console.error('API Error:', error);
+                    return "I'm sorry, there was an issue processing your request. Please try again or rephrase your question.";
+                } finally {
+                    hideTyping();
+                }
+            }
+            
+            async function handleUserInput(message = userInput.value.trim()) {
+                if (!message) return;
+                
+                addMessage(message, true);
+                userInput.value = '';
+                
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                if (message.toLowerCase().includes('chat history')) {
+                    showChatHistory();
+                    return;
+                }
+                
+                processImpactData(message);
+                
+                const aiResponse = await generateAIResponse(message);
+                addMessage(aiResponse, false);
+                
+                processImpactData(aiResponse);
+            }
+            
+            sendButton.addEventListener('click', () => handleUserInput());
+            
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleUserInput();
+            });
+            
+            suggestionContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('suggestion-btn')) {
+                    const suggestion = e.target.getAttribute('data-suggestion');
+                    if (suggestion === 'Analyze File') {
+                        fileInput.click();
+                    } else if (suggestion === 'Show chat history') {
+                        showChatHistory();
+                    } else {
+                        userInput.value = suggestion;
+                        handleUserInput(suggestion);
+                    }
+                }
+            });
+            
+            window.demoCommands = {
+                researchQuestion: () => {
+                    userInput.value = "What are the most effective strategies for reducing homelessness in urban areas?";
+                    handleUserInput();
+                },
+                dataRequest: () => {
+                    userInput.value = "What's the latest data on global literacy rates?";
+                    handleUserInput();
+                },
+                impactAnalysis: () => {
+                    userInput.value = "Analyze the impact of microfinance programs in developing countries";
+                    handleUserInput();
+                },
+                getSummary: () => {
+                    const summary = formatImpactSummary();
+                    addMessage(summary, false);
+                },
+                uploadDemoFile: () => {
+                    // Simulate file upload for demo
+                    const demoFile = new File(["Projects: 5\nPeople: 100\nVolunteers: 20"], "demo.txt", { type: "text/plain" });
+                    handleFileUpload(demoFile);
+                },
+                showHistory: () => {
+                    showChatHistory();
+                }
+            };
+        });
+    </script>
+</body>
+</html>
